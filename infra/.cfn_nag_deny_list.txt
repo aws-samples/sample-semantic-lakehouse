@@ -1,0 +1,41 @@
+RulesToSuppress:
+  - id: W10
+    reason: CloudFront access logging not needed for demo
+  - id: W70
+    reason: TLS 1.2 requires custom domain + ACM (production feature)
+  - id: W33
+    reason: MapPublicIpOnLaunch required for ALB and NAT Gateway
+  - id: W52
+    reason: ALB access logging not needed for demo
+  - id: W56
+    reason: ALB HTTPS requires ACM certificate (production feature)
+  - id: W11
+    reason: S3 Tables/ECR GetAuthorizationToken/EC2 TerminateInstances require *; lakeformation:* requires * (LF does not support resource-level IAM scoping for data-catalog grants)
+  - id: W89
+    reason: Custom-resource Lambdas only call public AWS APIs (Cognito, Secrets Manager) — VPC placement adds cold-start latency with no security benefit
+  - id: W28
+    reason: Explicit resource names enable predictable naming across demo deploys
+  - id: W35
+    reason: S3 access logging not needed for demo
+  - id: W51
+    reason: DataBucket access is via IAM roles, not bucket policy
+  - id: W40
+    reason: Build/Admin instances need IpProtocol=-1 egress for git clone and docker push
+  - id: W9
+    reason: ALB ingress from 0.0.0.0/0 required for public-facing ALB
+  - id: W2
+    reason: ALB ingress from 0.0.0.0/0 required for public-facing ALB
+  - id: W36
+    reason: Security group rules have descriptions where possible
+  - id: W5
+    reason: Egress to 0.0.0.0/0 required for Fargate/MCP/Build instances (pull images, talk to AWS service endpoints)
+  - id: W58
+    reason: IdentityPool authenticated-role fallback is never chosen at runtime (AmbiguousRoleResolution=Deny); kept only because CFN schema requires non-empty Roles map
+  - id: F77
+    reason: Secrets are read once by UserPasswordSetter custom resource during deploy; default AWS-managed KMS key acceptable
+  - id: W77
+    reason: Same rationale as F77
+  - id: W84
+    reason: APILogGroup KMS encryption not required for demo
+  - id: W92
+    reason: Custom-resource Lambdas run once per deploy — ReservedConcurrentExecutions not needed

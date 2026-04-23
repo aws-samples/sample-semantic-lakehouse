@@ -1,0 +1,43 @@
+# Semantic Lakehouse Demo — Local Development
+#
+# Usage:
+#   1. Copy .env.example to .env and fill in your values
+#   2. Run: docker compose up --build
+#   3. The API will be available at http://localhost:8000
+#
+# The frontend Vite dev server is NOT included here — run it separately:
+#   cd frontend && npm run dev
+# The Vite dev server (port 3000) proxies /api requests to http://localhost:8000.
+
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      # Target the dev stage so /workspace/.dev-mode-allowed gets baked
+      # into the image. Production deployments build the default
+      # (base) stage and do not have this marker — see api/dev_mode.py
+      # for the full three-signal gate.
+      target: dev
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - COGNITO_USER_POOL_ID=${COGNITO_USER_POOL_ID}
+      - COGNITO_APP_CLIENT_ID=${COGNITO_APP_CLIENT_ID}
+      - NEPTUNE_ENDPOINT=${NEPTUNE_ENDPOINT}
+      - S3_TABLE_BUCKET=${S3_TABLE_BUCKET}
+      - GLUE_DATABASE=${GLUE_DATABASE:-customer360}
+      # Dev-mode auth bypass requires ALL THREE of SKIP_AUTH=true +
+      # ALLOW_UNSAFE_DEV_MODE=1 + the /workspace/.dev-mode-allowed
+      # marker (baked into the `dev` build target above). See
+      # api/dev_mode.py for the rationale.
+      - SKIP_AUTH=${SKIP_AUTH:-false}
+      - ALLOW_UNSAFE_DEV_MODE=${ALLOW_UNSAFE_DEV_MODE:-0}
+    volumes:
+      # Mount local AWS credentials (read-only) for accessing AWS services
+      - ~/.aws:/root/.aws:ro

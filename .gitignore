@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.hypothesis/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+.kiro/
+.claude/
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Build artifacts
+scripts/output/
+*.zip
+
+# Claude Code
+.claude/
+
+# Lake Formation smoke-run evidence (live-AWS outputs, account-specific)
+# See .kiro/specs/lakeformation-identity-propagation/smoke-evidence/README.md
+.kiro/specs/lakeformation-identity-propagation/smoke-evidence/*
+!.kiro/specs/lakeformation-identity-propagation/smoke-evidence/README.md
+!.kiro/specs/lakeformation-identity-propagation/smoke-evidence/.gitkeep
+
+# Frontend build artifacts
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts

@@ -1,0 +1,11 @@
+version: "0.1"
+agents:
+  ontology-builder:
+    name: ontology-builder
+    protocol: strands
+    entrypoint: agent.py
+    requirements: requirements.txt
+    aws:
+      account: ""
+      region: ""
+      execution_role: ""
