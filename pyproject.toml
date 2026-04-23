@@ -23,7 +23,7 @@ agents = [
     "strands-agents-tools>=0.2.0",
 ]
 test = [
-    "pytest>=7.0.0",
+    "pytest>=9.0.3",
     "httpx>=0.27.0",
     "hypothesis>=6.100.0",
     "moto[cognitoidp,secretsmanager,iam,glue,cloudformation,lakeformation]>=5.0.0",
